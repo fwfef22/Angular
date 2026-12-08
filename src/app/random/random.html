@@ -1,0 +1,14 @@
+<div class="random-card">
+  <p>Zakres: 1 – {{ max }}</p>
+  <p>Wylosowana liczba: <strong>{{ value }}</strong></p>
+
+  <p [style.color]="isLessOrEqualHalf ? 'green' : 'red'">
+    {{
+      isLessOrEqualHalf
+        ? 'Liczba jest mniejsza lub równa połowie zakresu (' + (0.5 * max) + ').'
+        : 'Liczba jest większa od połowy zakresu (' + (0.5 * max) + ').'
+    }}
+  </p>
+
+  <button type="button" (click)="generate()">Nowa liczba losowa</button>
+</div>
