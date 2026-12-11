@@ -1,6 +1,10 @@
-<h1>{{ title }}</h1>
+<header>
+  <h1>{{ title }}</h1>
+  <nav>
+    <a routerLink="/">Lista lokalizacji</a>
+  </nav>
+</header>
 
-<app-random [max]="10"></app-random>
-<app-random [max]="100"></app-random>
-
-<app-list></app-list>
+<main>
+  <router-outlet />
+</main>

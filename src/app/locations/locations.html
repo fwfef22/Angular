@@ -1,0 +1,10 @@
+<h2>Lista lokalizacji</h2>
+
+<ul>
+  @for (location of locations; track location.id) {
+    <li>
+      <strong>{{ location.name }}</strong> ({{ location.region }}) —
+      <a [routerLink]="['/details', location.id]">Zobacz pomiary</a>
+    </li>
+  }
+</ul>

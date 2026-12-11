@@ -1,0 +1,15 @@
+<h2>Dane meteorologiczne</h2>
+
+@if (details) {
+  <div>
+    <p><strong>Lokalizacja:</strong> {{ details.locationName }} (ID: {{ details.id }})</p>
+    <p><strong>Temperatura:</strong> {{ details.temperatureC }} °C</p>
+    <p><strong>Wilgotność:</strong> {{ details.humidityPercent }} %</p>
+    <p><strong>Prędkość wiatru:</strong> {{ details.windKmh }} km/h</p>
+    <p><strong>Warunki:</strong> {{ details.condition }}</p>
+  </div>
+} @else {
+  <p>Brak danych pomiarowych dla lokalizacji o ID: <strong>{{ locationId }}</strong>.</p>
+}
+
+<p><a routerLink="/">Powrót do listy lokalizacji</a></p>
