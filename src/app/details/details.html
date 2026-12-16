@@ -1,15 +1,30 @@
-<h2>Dane meteorologiczne</h2>
+<mat-card appearance="raised">
+  @if (details) {
+    <mat-card-header>
+      <mat-card-title>{{ details.locationName }}</mat-card-title>
+      <mat-card-subtitle>ID lokalizacji: {{ details.id }}</mat-card-subtitle>
+    </mat-card-header>
 
-@if (details) {
-  <div>
-    <p><strong>Lokalizacja:</strong> {{ details.locationName }} (ID: {{ details.id }})</p>
-    <p><strong>Temperatura:</strong> {{ details.temperatureC }} °C</p>
-    <p><strong>Wilgotność:</strong> {{ details.humidityPercent }} %</p>
-    <p><strong>Prędkość wiatru:</strong> {{ details.windKmh }} km/h</p>
-    <p><strong>Warunki:</strong> {{ details.condition }}</p>
-  </div>
-} @else {
-  <p>Brak danych pomiarowych dla lokalizacji o ID: <strong>{{ locationId }}</strong>.</p>
-}
+    <mat-divider />
 
-<p><a routerLink="/">Powrót do listy lokalizacji</a></p>
+    <mat-card-content class="details-body">
+      <mat-chip-set>
+        <mat-chip>Temperatura: {{ details.temperatureC }} °C</mat-chip>
+        <mat-chip>Wilgotność: {{ details.humidityPercent }} %</mat-chip>
+        <mat-chip>Wiatr: {{ details.windKmh }} km/h</mat-chip>
+      </mat-chip-set>
+      <p class="condition-text"><strong>Warunki:</strong> {{ details.condition }}</p>
+    </mat-card-content>
+  } @else {
+    <mat-card-header>
+      <mat-card-title>Brak danych pomiarowych</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>Brak danych pomiarowych dla lokalizacji o ID: <strong>{{ locationId }}</strong>.</p>
+    </mat-card-content>
+  }
+
+  <mat-card-actions>
+    <a mat-flat-button routerLink="/">Powrót do listy lokalizacji</a>
+  </mat-card-actions>
+</mat-card>

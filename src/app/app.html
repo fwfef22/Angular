@@ -1,10 +1,13 @@
-<header>
-  <h1>{{ title }}</h1>
-  <nav>
-    <a routerLink="/">Lista lokalizacji</a>
-  </nav>
-</header>
+<div [class]="'app-shell variant-' + variant()">
+  <mat-toolbar color="primary" class="app-toolbar">
+    <span class="app-title">{{ title }}</span>
+    <span class="spacer"></span>
+    <a mat-button routerLink="/">Lista lokalizacji</a>
+    <button mat-stroked-button (click)="setVariant(1)">Wersja 1</button>
+    <button mat-flat-button (click)="setVariant(2)">Wersja 2</button>
+  </mat-toolbar>
 
-<main>
-  <router-outlet />
-</main>
+  <main class="app-content">
+    <router-outlet />
+  </main>
+</div>

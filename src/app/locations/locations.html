@@ -1,10 +1,20 @@
-<h2>Lista lokalizacji</h2>
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Lista lokalizacji</mat-card-title>
+    <mat-card-subtitle>Wybierz lokalizację, aby zobaczyć dane meteorologiczne</mat-card-subtitle>
+  </mat-card-header>
 
-<ul>
-  @for (location of locations; track location.id) {
-    <li>
-      <strong>{{ location.name }}</strong> ({{ location.region }}) —
-      <a [routerLink]="['/details', location.id]">Zobacz pomiary</a>
-    </li>
-  }
-</ul>
+  <mat-card-content>
+    <mat-list>
+      @for (location of locations; track location.id) {
+        <mat-list-item>
+          <span matListItemTitle>{{ location.name }}</span>
+          <span matListItemLine>{{ location.region }}</span>
+          <a mat-stroked-button matListItemMeta [routerLink]="['/details', location.id]">
+            Zobacz pomiary
+          </a>
+        </mat-list-item>
+      }
+    </mat-list>
+  </mat-card-content>
+</mat-card>

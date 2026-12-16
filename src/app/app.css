@@ -1,0 +1,93 @@
+.app-shell {
+  min-height: 100vh;
+  padding-bottom: 32px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.app-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.app-content {
+  max-width: 820px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* WERSJA 1: jasna, czysta */
+.variant-1 {
+  background-color: #f4f6fa;
+  color: #111827;
+}
+
+.variant-1 .mat-mdc-card {
+  --mdc-elevated-card-container-color: #ffffff;
+  --mdc-outlined-card-container-color: #ffffff;
+  --mdc-outlined-card-outline-color: #cbd5e1;
+  background-color: #ffffff;
+  color: #111827;
+}
+
+.variant-1 .mat-mdc-card-title,
+.variant-1 .mat-mdc-card-subtitle,
+.variant-1 .mdc-list-item__primary-text,
+.variant-1 .mdc-list-item__secondary-text,
+.variant-1 p,
+.variant-1 code {
+  color: #111827;
+}
+
+/* WERSJA 2: ciemna, kontrastowa */
+.variant-2 {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+.variant-2 .mat-mdc-toolbar {
+  background-color: #1e293b;
+  color: #f8fafc;
+}
+
+.variant-2 .mat-mdc-card {
+  --mdc-elevated-card-container-color: #1e293b;
+  --mdc-outlined-card-container-color: #1e293b;
+  --mdc-outlined-card-outline-color: #38bdf8;
+  background-color: #1e293b;
+  color: #f8fafc;
+  border: 2px solid #38bdf8;
+}
+
+.variant-2 .mat-mdc-card-title,
+.variant-2 .mdc-list-item__primary-text,
+.variant-2 p,
+.variant-2 strong {
+  color: #f8fafc;
+}
+
+.variant-2 .mat-mdc-card-subtitle,
+.variant-2 .mdc-list-item__secondary-text {
+  color: #cbd5e1;
+}
+
+.variant-2 .mdc-button {
+  color: #f8fafc;
+  border-color: #38bdf8;
+}
+
+.variant-2 .mat-mdc-standard-chip {
+  --mdc-chip-elevated-container-color: #0f172a;
+  --mdc-chip-label-text-color: #7dd3fc;
+  background-color: #0f172a;
+  color: #7dd3fc;
+  border: 1px solid #38bdf8;
+}
+
+.variant-2 code {
+  color: #fde047;
+}
