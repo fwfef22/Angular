@@ -1,5 +1,65 @@
 <h1>{{ title }}</h1>
 
+<section style="padding: 12px 0; border-top: 1px solid #ccc; margin-top: 16px;">
+  <h2>Integracja ze Spring Boot (Lokalizacje i dane pogodowe)</h2>
+
+  <p *ngIf="statusMessage" style="color: green;">{{ statusMessage }}</p>
+  <p *ngIf="errorMessage" style="color: crimson;">Błąd: {{ errorMessage }}</p>
+
+  <div style="display: flex; gap: 32px; flex-wrap: wrap;">
+    <div>
+      <h3>Dodaj lokalizację</h3>
+      <form (ngSubmit)="createLocation()">
+        <label>
+          Miasto:
+          <input name="city" [(ngModel)]="newLocation.city" required />
+        </label>
+        <label style="margin-left: 8px;">
+          Kraj:
+          <input name="country" [(ngModel)]="newLocation.country" required />
+        </label>
+        <button type="submit" style="margin-left: 8px;">Zapisz lokalizację</button>
+      </form>
+
+      <h4>Lokalizacje</h4>
+      <ul>
+        <li *ngFor="let loc of locations">
+          <button type="button" (click)="selectLocation(loc.id!)">
+            {{ loc.city }} ({{ loc.country }}) [ID: {{ loc.id }}]
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div *ngIf="selectedLocationId !== null">
+      <h3>Dane meteorologiczne (Lokalizacja ID: {{ selectedLocationId }})</h3>
+      <form (ngSubmit)="addWeather()">
+        <label>
+          Data:
+          <input type="date" name="date" [(ngModel)]="newWeather.date" required />
+        </label>
+        <label style="margin-left: 8px;">
+          Temperatura (°C):
+          <input type="number" step="0.1" name="temperature" [(ngModel)]="newWeather.temperature" required />
+        </label>
+        <label style="margin-left: 8px;">
+          Wilgotność (%):
+          <input type="number" name="humidity" [(ngModel)]="newWeather.humidity" />
+        </label>
+        <button type="submit" style="margin-left: 8px;">Dodaj pomiar</button>
+      </form>
+
+      <h4>Pomiary dla lokalizacji</h4>
+      <ul>
+        <li *ngFor="let w of weatherList">
+          {{ w.date }} — {{ w.temperature }} °C
+          <span *ngIf="w.humidity != null">, wilgotność: {{ w.humidity }}%</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <app-random [max]="10"></app-random>
 <app-random [max]="100"></app-random>
 
